@@ -1,0 +1,104 @@
+{
+  "appId": "com.kfc.diagram.desktop",
+  "copyright": "Copyright 2017-2026 draw.io Ltd",
+  "asar": true,
+  "files": [
+    "**/*",
+    "!**/WEB-INF{,/**}",
+    "!drawio/src/main/webapp/stencils/**/*.xml",
+    "!drawio/src/main/webapp/shapes{,/**}",
+    "!drawio/src/main/webapp/js/diagramly{,/**}",
+    "drawio/src/main/webapp/js/diagramly/{ElectronApp,DesktopLibrary}.js",
+    "!drawio/src/main/webapp/js/grapheditor{,/**}",
+    "!drawio/src/main/webapp/mxgraph/src{,/**}",
+    "!drawio/src/main/webapp/mxgraph/mxClient.js",
+    "!node_modules/@cantoo/pdf-lib/{cjs,dist,src,ts3.4}{,/**}",
+    "!**/*.map"
+  ],
+  "artifactName": "KFC-Diagram-${arch}-${version}.${ext}",
+  "directories": {
+    "output": "./dist/"
+  },
+  "npmRebuild": false,
+  "publish": {
+    "provider": "github",
+    "owner": "kainatquaderee",
+    "repo": "kfc-diagram"
+  },
+  "afterPack": "build/fuses.mjs",
+  "toolsets": {
+    "appimage": "1.0.3"
+  },
+  "appImage": {
+    "compression": "gzip"
+  },
+  "linux": {
+    "executableName": "kfc-diagram",
+    "category": "Graphics",
+    "maintainer": "KFC Diagram",
+    "icon": "./build",
+    "target": [
+      {
+        "target": "AppImage",
+        "arch": [
+          "x64",
+          "arm64"
+        ]
+      },
+      {
+        "target": "deb",
+        "arch": [
+          "x64",
+          "arm64"
+        ]
+      },
+      {
+        "target": "rpm",
+        "arch": [
+          "x64",
+          "arm64"
+        ]
+      }
+    ],
+    "syncDesktopName": true
+  },
+  "rpm": {
+    "fpm": [
+      "--rpm-rpmbuild-define=_build_id_links none",
+      "--rpm-digest=sha256"
+    ]
+  },
+  "fileAssociations": [
+    {
+      "ext": "kfc",
+      "name": "KFC Flow Chart",
+      "description": "KFC Flow Chart",
+      "mimeType": "application/x-kfc",
+      "role": "Editor"
+    },
+    {
+      "ext": "drawio",
+      "name": "KFC Diagram (legacy .drawio)",
+      "description": "KFC Diagram (legacy .drawio)",
+      "mimeType": "application/vnd.jgraph.mxfile",
+      "role": "Editor"
+    },
+    {
+      "ext": "vsdx",
+      "name": "VSDX Document",
+      "description": "VSDX Document",
+      "mimeType": "application/vnd.visio",
+      "role": "Editor"
+    },
+    {
+      "ext": [
+        "mmd",
+        "mermaid"
+      ],
+      "name": "Mermaid Diagram",
+      "description": "Mermaid Diagram",
+      "mimeType": "text/vnd.mermaid",
+      "role": "Editor"
+    }
+  ]
+}

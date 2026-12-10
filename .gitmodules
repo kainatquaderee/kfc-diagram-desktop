@@ -1,0 +1,4 @@
+[submodule "drawio"]
+	path = drawio
+	url = https://github.com/kainatquaderee/kfc-diagram.git
+	branch = main

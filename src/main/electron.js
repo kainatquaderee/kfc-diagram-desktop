@@ -2833,7 +2833,7 @@ async function mergePdfs(pdfFiles, xml, annots)
 
 	// Converts to PDF 1.7 with compression
 	const pdfDoc = await PDFDocument.load(pdfFiles[0]);
-	pdfDoc.setCreator('diagrams.net');
+	pdfDoc.setCreator('KFC Diagram');
 
 	// KNOWN: Attachments produce smaller files but break
 	// internal links in pdf-lib so using Subject for now

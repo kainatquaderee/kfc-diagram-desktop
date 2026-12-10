@@ -2,9 +2,9 @@ name: Release AppImage
 
 # Build the Linux AppImage at a version you choose and publish it as a
 # GitHub release. Run it from the Actions tab ("Run workflow") and type the
-# version, for example 32.8.4. The build stamps that version into
-# package.json, so the app reports it, and names the file
-# KFC-Diagram-x86_64-<version>.AppImage.
+# version, for example 1.0.0-32.8.4 (our version followed by the editor
+# version). The build stamps that version into package.json, so the app
+# reports it, and names the file KFC-Diagram-x86_64-<version>.AppImage.
 #
 # Run it with the branch/commit you want to release selected in the UI.
 
@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version to release, without the leading v (e.g. 32.8.4)'
+        description: 'Version to release, without the leading v (e.g. 1.0.0-32.8.4)'
         required: true
         type: string
       prerelease:
@@ -38,8 +38,10 @@ jobs:
     steps:
       - name: Check the version
         run: |
-          if ! printf '%s' "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
-            echo "::error::Version must look like 32.8.4 (got '$VERSION')"
+          # Accept "1.0.0-32.8.4" (our version-editor version) or a plain
+          # "32.8.4" (editor version only).
+          if ! printf '%s' "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9]+\.[0-9]+\.[0-9]+)?$'; then
+            echo "::error::Version must look like 1.0.0-32.8.4 or 32.8.4 (got '$VERSION')"
             exit 1
           fi
           if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then

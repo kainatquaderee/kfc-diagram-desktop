@@ -6,7 +6,7 @@ KFC = Kreative Flow Charts.
 
 ## Download
 
-Grab the AppImage from the [releases page](https://github.com/kainatquaderee/kfc-diagram/releases). Make it executable and run it:
+Grab the AppImage from the [releases page](https://github.com/kainatquaderee/kfc-diagram-desktop/releases). Make it executable and run it:
 
 ```sh
 chmod +x KFC-Diagram-x86_64-*.AppImage

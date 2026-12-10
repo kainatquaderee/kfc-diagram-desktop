@@ -32,6 +32,16 @@ npx electron-builder --config electron-builder-linux-mac.json --linux AppImage d
 
 Output lands in `dist/`.
 
+## Releasing
+
+Releases are built by a GitHub Action, not by hand. In the **Actions** tab pick
+**Release AppImage**, click **Run workflow**, and type the version you want
+(for example `32.8.4`) — that version is written into the build, so the
+AppImage is named `KFC-Diagram-x86_64-32.8.4.AppImage` and reports it in Help >
+About. The run creates the tag `v32.8.4` and uploads the AppImage plus its
+`.sha256` file to a new release. It refuses to run if that version already
+exists, so bump the number for every build.
+
 ## Notes
 
 - Files are `.kfc` — plain XML, the same format as draw.io XML, so old files still open.

@@ -2,7 +2,7 @@
   "name": "kfc-diagram",
   "productName": "KFC Diagram",
   "desktopName": "kfc-diagram.desktop",
-  "version": "32.8.3",
+  "version": "32.8.4",
   "description": "KFC Diagram desktop - flow charts and diagrams with the .kfc file type",
   "exports": "./src/main/electron.js",
   "type": "module",
